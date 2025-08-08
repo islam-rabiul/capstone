@@ -1,0 +1,135 @@
+<%- include("partials/header.ejs") %>
+
+  <section class="work">
+
+    <div class="grid_item">
+      <div class="card">
+
+        <a href="images/Ait.jpeg"
+          class="projectc" target="_blank">
+          <div class="image_container">
+            <img src="images/Ait.jpeg" alt="Ait" height="180px" width="318px">
+          </div>
+          <div class="card_content">
+            <h3>14-Days Internship Training</h3>
+            <p>
+              This internship enhanced my skills in spatial data handling and Python-based GIS analysis and Design & Thinking preparing me for real-world applications.
+            </p>
+          </div>
+        </a>
+      </div>
+
+    </div>
+
+    <div class="grid_item">
+      <div class="card">
+        <a href="images/udemy_page-0001.jpg"
+          class="projectc" target="_blank">
+          <div class="image_container">
+            <img src="images/udemy_page-0001.jpg" alt="udemy" height="180px" width="318px">
+          </div>
+          <div class="card_content">
+            <h3>Learn Machine Learning with Python</h3>
+            <p>
+              These concepts strengthened my understanding of supervised and unsupervised learning, essential for data-driven decision-making.
+            </p>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="grid_item">
+      <div class="card">
+        <a href="images/edunet ibm_page-0001.jpg" class="projectc" target="_blank">
+          <div class="image_container">
+            <img src="images/edunet ibm_page-0001.jpg" alt="edunet" height="180px" width="318px">
+          </div>
+          <div class="card_content">
+            <h3>Learn Emerging Technology (Ai & Cloud)</h3>
+            <p>
+              This knowledge enhanced my ability to build intelligent, scalable solutions for modern tech challenges.
+            </p>
+          </div>
+        </a>
+      </div>
+    </div>
+   
+   
+   
+    <% if(certificate.length>0) {%>
+      <% certificate.forEach((certificate)=>{%>
+        <%if(certificate==="CodingNinja"){%>
+          <div class="grid_item">
+            <div class="card">
+              <a href="images/Coding ninja_page-0001.jpg" class="projectc" target="_blank">
+              <div class="image_container">
+                <img src="images/Coding ninja_page-0001.jpg" alt="Coding" height="180px" width="318px">
+              </div>
+              <div class="card_content">
+                <h3>Learn about Scratch Platform</h3>
+                <p>
+                  This Project improved my game development and logical thinking skills.
+                </p>
+              </div>
+              </a>
+            </div>
+          </div>
+    <% } %>
+    <% if(certificate==="IIITAllahabad"){ %>
+      <div class="grid_item">
+        <div class="card">
+          <a href="images/IIITA.jpeg" class="projectc" target="_blank">
+          <div class="image_container">
+            <img src="images/IIITA.jpeg" alt="IIITA" height="180px" width="318px">
+          </div>
+          <div class="card_content">
+            <h3>Learn About Image Processing</h3>
+            <p>
+              This learning enhanced my skills in computer vision and AI-powered image analysis.
+            </p>
+          </div>
+          </a>
+        </div>
+      </div>
+    <%}  %>
+    <% if(certificate==="Uhack"){ %>
+      <div class="grid_item">
+        <div class="card">
+          <a href="images/Uhack_page-0001.jpg" class="projectc" target="_blank">
+          <div class="image_container">
+            <img src="images/Uhack_page-0001.jpg" alt="uhack" height="180px" width="318px">
+          </div>
+          <div class="card_content">
+            <h3>Create a Waste Management Prototype</h3>
+            <p>
+              This experience enhanced my teamwork,problem-solving,and project execution skills in a real-world.
+            </p>
+          </div>
+          </a>
+        </div>
+      </div>
+      <% } %>
+    <% });%>
+      <% } %>
+  </section>
+  <div class="down">
+    <h1 style="text-align: center;">List of more certificate are:</h1>
+    <ul style="list-style: none; display: flex; text-align: center; justify-content: center; flex-direction: column;" >
+      <% for(var i=0;i<image.length;i++){ %>
+        <li><%=image[i]%><br></li>
+      <% } %>
+    </ul>
+    <br>
+  <div class="updation" style="display: flex; align-items: center; width: 100%;">
+    <form action="/add" method="POST" style="height: 150px; width: 100%;text-align: center;">
+      <label for="Certificate">Certificate:</label>
+      <input type="text" id="Certificate" name="Certificate" >
+      <input type="submit" value="Add">
+    </form>
+    <form action="/delete" method="POST" style="height: 150px; width: 100%; text-align: center;">
+      <label for="Certificate">Certificate:</label>
+      <input type="text" id="Certificate" name="Certificate" >
+      <input  type="submit" value="Del" method="POST" action="/del" >
+    </form>
+    </div>
+    </div>
+  <%- include("partials/footer.ejs") %>

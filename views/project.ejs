@@ -1,0 +1,150 @@
+<%- include("partials/header.ejs") %>
+
+    <section class="work">
+
+      <div class="grid_item">
+        <div class="card">
+
+          <a href="https://github.com/islam-rabiul/Machine-Learning-Projects/blob/main/Lung_cancer_prediction_ipynb.ipynb"
+            class="projectc" target="_blank">
+            <div class="image_container">
+              <img src="images/lungcancer.jpg" alt="lungcancer" height="180px" width="318px">
+            </div>
+            <div class="card_content">
+              <h3>Level of Lung Cancer</h3>
+              <p>
+                It is possible to construct a sustainable prototype model for the treatment of lung cancer using the
+                current developments in computational intelligence without negatively impacting the environment.
+              </p>
+            </div>
+          </a>
+        </div>
+
+      </div>
+
+      <div class="grid_item">
+        <div class="card">
+          <a href="https://github.com/islam-rabiul/Machine-Learning-Projects/blob/main/Project_12_Big_Mart_Sales_Prediction.ipynb"
+            class="projectc" target="_blank">
+            <div class="image_container">
+              <img src="images/marketsalesprediction.jpg" alt="marketsalesprediction" height="180px" width="318px">
+            </div>
+            <div class="card_content">
+              <h3>Big Market Sales Prediction</h3>
+              <p>
+                Big Market Sales Prediction leverages historical data, market trends, and advanced analytics to forecast
+                future sales performance
+              </p>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="grid_item">
+        <div class="card">
+          <a href="https://github.com/islam-rabiul/Machine-Learning-Projects/blob/main/House_prediction.ipynb" class="projectc" target="_blank">
+            <div class="image_container">
+              <img src="images/house-image.jpg" alt="house-image" height="180px" width="318px">
+            </div>
+            <div class="card_content">
+              <h3>House Price Prediction</h3>
+              <p>
+                By analyzing various factors such as location, size, amenities, and market trends, predictive models
+                estimate property values with high accuracy.
+
+              </p>
+            </div>
+          </a>
+        </div>
+      </div>
+     
+      
+     
+     
+      
+      
+      <% if(projects.length>0) {%>
+        <% projects.forEach((project)=>{%>
+          <%if(project==="PasswordValidator"){%>
+            <div class="grid_item">
+              <div class="card">
+                <a href="https://github.com/islam-rabiul/Password-Validator" class="projectc" target="_blank">
+                <div class="image_container">
+                  <img src="images/PasswordValidator.png" alt="Password" height="180px" width="318px">
+                </div>
+                <div class="card_content">
+                  <h3>Password Validation</h3>
+                  <p>
+                    This project aims to create a robust password validation system that enforces security policies and checks for common vulnerabilities.
+                  </p>
+                </div>
+                </a>
+              </div>
+            </div>
+      <% } %>
+      <% if(project==="FrontendWebsite"){ %>
+        <div class="grid_item">
+          <div class="card">
+            <a href="https://github.com/islam-rabiul/Websiteproject/tree/main/Frontend%20Website" class="projectc" target="_blank">
+            <div class="image_container">
+              <img src="images/frontend.jpg" alt="web development" height="180px" width="318px">
+            </div>
+            <div class="card_content">
+              <h3>Frontend Website</h3>
+              <p>
+                This frontend project provides a solid foundation for web development, improving both coding skills and design experience.
+  
+  
+  
+  
+  
+  
+  
+              </p>
+            </div>
+            </a>
+          </div>
+        </div>
+      <%}  %>
+      <% if(project==="ImageBlending"){ %>
+        <div class="grid_item">
+          <div class="card">
+            <a href="https://github.com/islam-rabiul/OpenCV-project" class="projectc" target="_blank">
+            <div class="image_container">
+              <img src="images/imageblending.png" alt="imageblending" height="180px" width="318px">
+            </div>
+            <div class="card_content">
+              <h3>Image Blending By Using OpenCv</h3>
+              <p>
+                 The goal of this project is to implement various blending techniques to create smooth
+                transitions between images
+              </p>
+            </div>
+            </a>
+          </div>
+        </div>
+        <% } %>
+      <% });%>
+        <% } %>
+      </section>
+      <div class="down">
+      <h1 style="text-align: center;">List of more project are:</h1>
+      <ul style="list-style: none; display: flex; text-align: center; justify-content: center; flex-direction: column;" >
+        <% for(var i=0;i<image.length;i++){ %>
+          <li><%=image[i]%><br></li>
+        <% } %>
+      </ul>
+      <br>
+      <div class="updation" style="display: flex; align-items: center; width: 100%;">
+        <form action="/check" method="POST" style="height: 150px; width: 100%;text-align: center;">
+          <label for="Project">Project:</label>
+          <input type="text" id="Project" name="Project" >
+          <input type="submit" value="Add">
+        </form>
+        <form action="/del" method="POST" style="height: 150px; width: 100%; text-align: center;">
+          <label for="Project">Project:</label>
+          <input type="text" id="Project" name="Project" >
+          <input  type="submit" value="Delete" method="POST" action="/del">
+        </form>
+        </div>
+        </div>
+<%- include("partials/footer.ejs") %>
